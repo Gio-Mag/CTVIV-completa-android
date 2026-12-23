@@ -1,0 +1,21 @@
+CTVIV COMPLETA para Android (APK con la app dentro, funciona sin internet)
+
+No necesitas instalar Android Studio: GitHub compila el APK por ti, gratis.
+
+1. Crea una cuenta en github.com (gratis) y un repositorio nuevo: boton "New", nombre "ctviv-completa-android", privado o publico.
+2. En el repositorio: "uploading an existing file". Descomprime este zip y arrastra TODO su contenido
+   (las carpetas app y .github, y los archivos sueltos). Pulsa "Commit changes".
+   - Si no aparece la carpeta .github, sigue las instrucciones del archivo build.yml.txt.
+3. Abre la pestana "Actions". Si te pide habilitarlas, aceptalo.
+   Elige "Build APK" > "Run workflow". Tarda de 5 a 10 minutos.
+4. Cuando termine con palomita verde, abre esa ejecucion y baja a "Artifacts": descarga CTVIV-apk.
+   Dentro del zip esta app-debug.apk.
+5. Pasa el APK al celular, permite instalar apps de origen desconocido y abrelo.
+
+Notas:
+- Este APK es de prueba (firma de depuracion): sirve para instalar y compartir directamente.
+  Para Google Play hay que generar una version firmada con tu propia llave.
+- Para cambiar la app, edita app/src/main/assets/index.html y vuelve a ejecutar "Run workflow".
+- Si falla la compilacion, abre el paso en rojo y mandame el texto del error.
+
+- Esta version usa otro identificador (com.ctviv.completa): puedes tener instaladas la gratuita y la completa en el mismo celular.

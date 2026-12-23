@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CTVIV · Cultivo de tejidos vegetales in vitro</title>
+<style>
+@font-face{font-family:Fraunces;font-weight:800;font-style:normal;font-display:swap;src:url(fonts/fraunces-800.woff2) format("woff2")}
+@font-face{font-family:Fraunces;font-weight:800;font-style:italic;font-display:swap;src:url(fonts/fraunces-800-italic.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:400;font-style:normal;font-display:swap;src:url(fonts/nunito-400.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:600;font-style:normal;font-display:swap;src:url(fonts/nunito-600.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:800;font-style:normal;font-display:swap;src:url(fonts/nunito-800.woff2) format("woff2")}
+
+:root{--bg:#F3F8F4;--surf:#fff;--ink:#12251D;--mute:#53695D;--line:#D3E3D8;--g1:#14532D;--g2:#2F7D4F;--g3:#DDEEE2;--on:#fff;--warn:#7A4E00;--warnbg:#FFF3D6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1A14;--surf:#16261E;--ink:#E4F1E8;--mute:#9DB5A6;--line:#27402F;--g1:#7BD39A;--g2:#4FAE74;--g3:#1E3A2A;--on:#0E1A14;--warn:#F2C879;--warnbg:#3A2E10;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1A14;--surf:#16261E;--ink:#E4F1E8;--mute:#9DB5A6;--line:#27402F;--g1:#7BD39A;--g2:#4FAE74;--g3:#1E3A2A;--on:#0E1A14;--warn:#F2C879;--warnbg:#3A2E10;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--g1);color:var(--on);padding:18px 16px 0}
+.w{max-width:760px;margin:0 auto}
+h1{margin:0;font-weight:800;font-size:30px;letter-spacing:.06em}
+header p{margin:2px 0 14px;opacity:.85;font-size:14px}
+nav{display:flex;gap:4px}
+nav button{flex:1;background:none;border:0;border-bottom:3px solid transparent;color:var(--on);opacity:.7;font:600 15px Manrope,system-ui,sans-serif;padding:10px 4px;cursor:pointer}
+nav button[aria-selected=true]{opacity:1;border-color:var(--on)}
+main{padding:16px}
+section{display:none}section.on{display:block}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+h2{font-size:18px;margin:0 0 12px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:4px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--g2);outline-offset:2px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.row{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;align-items:end;margin-bottom:10px}
+@media(max-width:520px){.row{grid-template-columns:1fr 1fr}.row div:first-child{grid-column:1/-1}}
+.btn{background:var(--g1);color:var(--on);border:0;border-radius:8px;padding:10px 14px;font:600 15px Manrope,system-ui,sans-serif;cursor:pointer}
+.btn.s{background:var(--g3);color:var(--ink)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-size:13px}
+td:last-child,th:last-child{text-align:right}
+.note{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:10px 12px;font-size:14px;margin-top:12px}
+.big{font-size:28px;font-weight:800;color:var(--g1)}
+ol{padding-left:20px;margin:8px 0 0}li{margin-bottom:6px}
+.empty{color:var(--mute);text-align:center;padding:16px}
+.li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.li small{color:var(--mute)}
+footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 24px}
+/* v2: nuevo estilo */
+:root{--bg:#EDF3E8;--surf:#FBFDF9;--ink:#15241A;--mute:#587060;--line:#D3E0CC;--g1:#0F4A2A;--g2:#2E8B57;--g3:#DDEBD3;--on:#fff;--acc:#C6E36B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1710;--surf:#13241A;--ink:#E6F2E3;--mute:#9BB5A2;--line:#244131;--g1:#8FD9A8;--g2:#5BBE82;--g3:#1B3727;--on:#0B1710}}
+:root[data-theme="dark"]{--bg:#0B1710;--surf:#13241A;--ink:#E6F2E3;--mute:#9BB5A2;--line:#244131;--g1:#8FD9A8;--g2:#5BBE82;--g3:#1B3727;--on:#0B1710}
+header{padding-bottom:14px;border-radius:0 0 22px 22px}
+h1{font-size:28px;letter-spacing:.14em}
+nav{background:rgba(0,0,0,.2);border-radius:999px;padding:4px;gap:2px}
+nav button{border:0;border-radius:999px;padding:9px 4px;font-size:14px}
+nav button[aria-selected=true]{background:var(--surf);color:var(--g1)}
+.card{border:0;border-radius:20px;box-shadow:0 1px 2px rgba(15,74,42,.07),0 8px 22px rgba(15,74,42,.06)}
+h2{font-size:17px}
+h2::before{content:"";display:inline-block;width:6px;height:16px;border-radius:3px;background:var(--g2);margin-right:8px;vertical-align:-2px}
+input,select,textarea{background:var(--surf);border-radius:12px;padding:10px 12px}
+.btn{border-radius:999px;padding:10px 18px}
+.note{border-left:4px solid var(--acc);border-radius:10px}
+.big{display:inline-block;background:var(--acc);color:#15241A;padding:4px 18px;border-radius:14px}
+.tw::before{content:"Toca un renglón para marcarlo como listo";display:block;font-size:12px;color:var(--mute);margin-bottom:2px}
+table{border-collapse:separate;border-spacing:0 6px}
+th{border:0;padding:0 12px 2px;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+td{border:0;background:var(--bg);padding:12px;vertical-align:middle}
+tr td:first-child{border-radius:12px 0 0 12px;cursor:pointer}
+tr td:last-child{border-radius:0 12px 12px 0;font-weight:800;color:var(--g1);font-variant-numeric:tabular-nums;cursor:pointer}
+td:first-child::before{content:"\25CB";color:var(--g2);margin-right:8px}
+tr.ok td{opacity:.45}
+tr.ok td:first-child{text-decoration:line-through}
+tr.ok td:first-child::before{content:"\25CF"}
+.li{border-bottom:0;background:var(--bg);border-radius:14px;padding:12px;margin-bottom:8px}
+/* v3: más amigable y vistosa */
+body,.btn,nav button,input,select,textarea{font-family:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{background-image:radial-gradient(circle at 100% 0,rgba(46,139,87,.12),transparent 40%),radial-gradient(circle at 0 100%,rgba(198,227,107,.2),transparent 35%);background-attachment:fixed}
+header{text-align:center;color:#fff;padding:26px 16px 16px;border-radius:0 0 32px 32px;background:radial-gradient(circle at 12% 25%,rgba(198,227,107,.38),transparent 38%),radial-gradient(circle at 92% 8%,rgba(255,255,255,.2),transparent 34%),linear-gradient(160deg,#0F4A2A,#23844B)}
+h1{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:800;font-size:56px;letter-spacing:.04em;line-height:1;text-shadow:0 3px 0 rgba(0,0,0,.2)}
+h1 em,header p em{font-style:italic;color:var(--acc)}
+header p{text-align:center;font-size:16px;margin:10px 0 18px;opacity:1}
+header p em{font-weight:800}
+nav{background:rgba(0,0,0,.22)}
+nav button{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:13px;font-weight:800;padding:7px 2px;color:#fff}
+nav button span{font-size:19px;line-height:1.2}
+nav button[aria-selected=true]{color:#0F4A2A}
+.card{border-radius:24px;border-top:5px solid #2E8B57}
+#s .card{border-top-color:#17A398}#h .card{border-top-color:#8CC63F}#b .card{border-top-color:#34B27B}
+h2{font-size:18px}
+h2::before{content:"🌱";width:auto;height:auto;background:none;margin-right:8px;vertical-align:0}
+#m h2::before{content:"🧪"}#s h2::before{content:"🧂"}#h h2::before{content:"🌿"}#b h2::before{content:"📒"}
+.btn{background:linear-gradient(135deg,#23844B,#0F5C30);color:#fff;font-weight:800;box-shadow:0 4px 0 rgba(0,0,0,.2);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.btn.s{background:var(--g3);color:var(--ink);box-shadow:none}
+input:focus,select:focus,textarea:focus{border-color:var(--g2);box-shadow:0 0 0 4px rgba(46,139,87,.2);outline:none}
+td{background:var(--g3)}
+tr td:last-child{background:var(--acc);color:#15241A}
+.big{font-size:32px}
+.li{background:var(--g3)}
+</style></head>
+<body>
+<header><div class="w"><h1>CTV<em>IV</em></h1><p>Cultivo de tejidos vegetales <em>in vitro</em></p>
+<nav role="tablist"><button role="tab" data-t="m" aria-selected="true"><span>🧪</span>Medios</button><button role="tab" data-t="s" aria-selected="false"><span>🧂</span>Sales</button><button role="tab" data-t="h" aria-selected="false"><span>🌿</span>Hormonas</button><button role="tab" data-t="b" aria-selected="false"><span>📒</span>Bitácora</button></nav></div></header>
+<main class="w">
+
+<section id="m" class="on">
+<div class="card"><h2>Preparar medio de cultivo</h2>
+<div class="g">
+<div><label for="med">Medio base</label><select id="med"><option value="MS">MS (Murashige y Skoog)</option><option value="WPM">WPM (Lloyd y McCown)</option></select></div>
+<div><label for="vol">Volumen (mL)</label><input id="vol" type="number" min="0" step="any" value="1000" inputmode="decimal"></div>
+<div><label for="suc">Sacarosa (g/L)</label><input id="suc" type="number" min="0" step="any" value="30" inputmode="decimal"></div>
+<div><label for="agar">Agar (g/L)</label><input id="agar" type="number" min="0" step="any" value="7" inputmode="decimal"></div>
+</div></div>
+<div class="card"><h2>Reguladores de crecimiento</h2>
+<div id="rows"></div>
+<button class="btn s" id="add" type="button">Agregar regulador</button></div>
+<div class="card"><h2>Receta</h2><div class="tw" id="res"></div></div>
+</section>
+
+<section id="s">
+<div class="card"><h2>Stocks concentrados de sales</h2>
+<div class="g">
+<div style="grid-column:1/-1"><label for="sm">Medio base</label><select id="sm"><option value="MS">MS (Murashige y Skoog)</option><option value="WPM">WPM (Lloyd y McCown)</option></select></div>
+<div><label for="st">Tomar (mL del stock)</label><input id="st" type="number" min="0" step="any" value="1" inputmode="decimal"></div>
+<div><label for="sd">Por cada (mL de medio)</label><input id="sd" type="number" min="0" step="any" value="100" inputmode="decimal"></div>
+<div><label for="sv">Volumen de cada stock (mL)</label><input id="sv" type="number" min="0" step="any" value="100" inputmode="decimal"></div>
+<div><label for="sp">Medio a preparar (mL)</label><input id="sp" type="number" min="0" step="any" value="1000" inputmode="decimal"></div>
+</div>
+<div class="note">Las sales se agrupan en varios stocks y no en uno solo: el calcio va aparte de fosfatos y sulfatos para que no precipite, y el hierro (con EDTA) se protege de la luz.</div></div>
+<div id="sg"></div>
+</section>
+
+<section id="h">
+<div class="card"><h2>Preparar solución stock</h2>
+<div class="g">
+<div style="grid-column:1/-1"><label for="hk">Regulador</label><select id="hk"></select></div>
+<div><label for="hp">Pesar (mg)</label><input id="hp" type="number" min="0" step="any" value="10" inputmode="decimal"></div>
+<div><label for="hv">Aforar a (mL)</label><input id="hv" type="number" min="0" step="any" value="10" inputmode="decimal"></div>
+<div><label for="hm">En el medio (mg/L)</label><input id="hm" type="number" min="0" step="any" value="1" inputmode="decimal"></div>
+<div><label for="hd">Medio a preparar (mL)</label><input id="hd" type="number" min="0" step="any" value="100" inputmode="decimal"></div>
+</div></div>
+<div class="card" id="hout"></div>
+</section>
+
+<section id="b">
+<div class="card"><h2>Nuevo registro</h2>
+<div class="g">
+<div><label for="be">Experimento</label><input id="be" type="text" placeholder="Ej. Brotación de agave"></div>
+<div><label for="bf">Fecha</label><input id="bf" type="date"></div>
+<div style="grid-column:1/-1"><label for="bt">Tratamiento</label><input id="bt" type="text" placeholder="Ej. MS + 1 mg/L BAP"></div>
+<div><label for="bn">Explantes</label><input id="bn" type="number" min="0" inputmode="numeric" value="10"></div>
+<div><label for="bc">Contaminados</label><input id="bc" type="number" min="0" inputmode="numeric" value="0"></div>
+<div style="grid-column:1/-1"><label for="bo">Observaciones</label><textarea id="bo" rows="2"></textarea></div>
+</div>
+<p style="margin:12px 0 0"><button class="btn" id="bs" type="button">Guardar registro</button></p></div>
+<div class="card"><h2>Registros</h2><div id="bl"></div></div>
+</section>
+</main>
+<footer>CTVIV versión completa. Verifica concentraciones y solventes con la ficha técnica de tus reactivos y con tu asesor.</footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const n=v=>parseFloat(v)||0;
+const fm=mg=>mg>=1000?(+(mg/1000).toFixed(3))+" g":(+mg.toFixed(mg<1?4:2))+" mg";
+const M={
+MS:[["NH₄NO₃",1650],["KNO₃",1900],["CaCl₂·2H₂O",440],["MgSO₄·7H₂O",370],["KH₂PO₄",170],["H₃BO₃",6.2],["MnSO₄·4H₂O",22.3],["ZnSO₄·7H₂O",8.6],["KI",0.83],["Na₂MoO₄·2H₂O",0.25],["CuSO₄·5H₂O",0.025],["CoCl₂·6H₂O",0.025],["FeSO₄·7H₂O",27.8],["Na₂EDTA·2H₂O",37.3],["Mioinositol",100],["Tiamina·HCl",0.1],["Ácido nicotínico",0.5],["Piridoxina·HCl",0.5],["Glicina",2]],
+WPM:[["NH₄NO₃",400],["Ca(NO₃)₂·4H₂O",556],["K₂SO₄",990],["CaCl₂·2H₂O",96],["MgSO₄·7H₂O",370],["KH₂PO₄",170],["H₃BO₃",6.2],["MnSO₄·H₂O",22.3],["ZnSO₄·7H₂O",8.6],["Na₂MoO₄·2H₂O",0.25],["CuSO₄·5H₂O",0.25],["FeSO₄·7H₂O",27.8],["Na₂EDTA·2H₂O",37.3],["Mioinositol",100],["Tiamina·HCl",1],["Ácido nicotínico",0.5],["Piridoxina·HCl",0.5],["Glicina",2]]};
+const H={
+bap:{n:"BAP / BA (6-bencilaminopurina)",mw:225.25,sol:"unas gotas de NaOH 1 N (o HCl 1 N)",est:"Autoclavable",alm:"4 °C"},
+aia:{n:"AIA (ácido indol-3-acético)",mw:175.18,sol:"unas gotas de etanol o NaOH 1 N",est:"Sensible a luz y calor: esteriliza por filtración (0.22 µm)",alm:"4 °C, en oscuridad"},
+ana:{n:"ANA (ácido naftalenacético)",mw:186.21,sol:"unas gotas de NaOH 1 N o etanol",est:"Autoclavable",alm:"4 °C"},
+aib:{n:"AIB (ácido indol-3-butírico)",mw:203.24,sol:"unas gotas de etanol o NaOH 1 N",est:"Autoclavable; si es crítico, filtra",alm:"4 °C, en oscuridad"},
+d24:{n:"2,4-D (ácido 2,4-diclorofenoxiacético)",mw:221.04,sol:"unas gotas de etanol o NaOH 1 N",est:"Autoclavable",alm:"4 °C"},
+ga3:{n:"Giberelina GA₃ (ácido giberélico)",mw:346.37,sol:"unas gotas de etanol",est:"Termolábil: esteriliza por filtración (0.22 µm)",alm:"4 °C, úsala en pocas semanas"}};
+const opts=sel=>Object.entries(H).map(([k,o])=>`<option value="${k}"${k===sel?" selected":""}>${o.n}</option>`).join("");
+
+// Marcar renglones de la receta como listos
+document.addEventListener("click",e=>{const tr=e.target.closest(".tw tr");if(tr&&tr.querySelector("td"))tr.classList.toggle("ok")});
+
+// Tabs
+$$("nav button").forEach(b=>b.onclick=()=>{$$("nav button").forEach(x=>x.setAttribute("aria-selected",x===b));$$("section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.t))});
+
+// Medios
+function addRow(k="bap",c=1,s=1){const d=document.createElement("div");d.className="row";
+d.innerHTML=`<div><label>Regulador</label><select class="rk">${opts(k)}</select></div><div><label>En medio (mg/L)</label><input class="rc" type="number" min="0" step="any" value="${c}" inputmode="decimal"></div><div><label>Stock (mg/mL)</label><input class="rs" type="number" min="0" step="any" value="${s}" inputmode="decimal"></div><button class="btn s rm" type="button" aria-label="Quitar regulador">Quitar</button>`;
+d.querySelector(".rm").onclick=()=>{d.remove();calc()};$("#rows").appendChild(d);}
+function calc(){const V=n($("#vol").value)/1000,su=n($("#suc").value),ag=n($("#agar").value);
+let h="<table><tr><th>Componente</th><th>Pesar</th></tr>",small=false;
+M[$("#med").value].forEach(([a,b])=>{const mg=b*V;if(mg<1&&mg>0)small=true;h+=`<tr><td>${a}</td><td>${fm(mg)}${mg<1&&mg>0?" †":""}</td></tr>`});
+h+=`<tr><td>Sacarosa</td><td>${fm(su*V*1000)}</td></tr><tr><td>Agar</td><td>${fm(ag*V*1000)}</td></tr></table>`;
+const rs=$$(".row");
+if(rs.length){h+="<table style='margin-top:14px'><tr><th>Regulador</th><th>En medio</th><th>Tomar del stock</th></tr>";
+rs.forEach(r=>{const o=H[r.querySelector(".rk").value],c=n(r.querySelector(".rc").value),s=n(r.querySelector(".rs").value),ml=s>0?c*V/s:0;
+h+=`<tr><td>${esc(o.n.split(" (")[0])}</td><td>${+c.toFixed(3)} mg/L<br><small>${+(c/o.mw*1000).toFixed(2)} µM</small></td><td>${s>0?(ml<1?Math.round(ml*1000)+" µL":+ml.toFixed(3)+" mL"):"—"}</td></tr>`});h+="</table>"}
+if(small)h+='<div class="note">† Cantidad menor a 1 mg: no se pesa directo. Usa una solución stock de micronutrientes o vitaminas.</div>';
+h+='<div class="note">Ajusta el pH (5.8 es lo habitual) antes de agregar el agar y esteriliza el medio. Los reguladores termolábiles se agregan por filtración, después del autoclave.</div>';
+$("#res").innerHTML=h}
+["med","vol","suc","agar"].forEach(i=>$("#"+i).addEventListener("input",calc));
+$("#rows").addEventListener("input",calc);$("#add").onclick=()=>{addRow("aia",1,1);calc()};
+addRow();calc();
+
+// Stocks de sales
+const FE=["Hierro (Fe-EDTA)",100,["FeSO₄·7H₂O","Na₂EDTA·2H₂O"],"4 °C, en oscuridad","Disuelve FeSO₄ y Na₂EDTA por separado en agua tibia, mézclalos y completa el volumen."],
+VIT=["Vitaminas y mioinositol",100,["Mioinositol","Tiamina·HCl","Ácido nicotínico","Piridoxina·HCl","Glicina"],"-20 °C en alícuotas (o 4 °C por pocas semanas)"];
+const G={
+MS:[["Macronutrientes",10,["NH₄NO₃","KNO₃","KH₂PO₄","MgSO₄·7H₂O"],"4 °C"],["Calcio",10,["CaCl₂·2H₂O"],"4 °C"],["Micronutrientes",100,["H₃BO₃","MnSO₄·4H₂O","ZnSO₄·7H₂O","KI","Na₂MoO₄·2H₂O","CuSO₄·5H₂O","CoCl₂·6H₂O"],"4 °C"],FE,VIT],
+WPM:[["Macronutrientes",10,["NH₄NO₃","K₂SO₄","KH₂PO₄","MgSO₄·7H₂O"],"4 °C"],["Calcio",10,["Ca(NO₃)₂·4H₂O","CaCl₂·2H₂O"],"4 °C"],["Micronutrientes",100,["H₃BO₃","MnSO₄·H₂O","ZnSO₄·7H₂O","Na₂MoO₄·2H₂O","CuSO₄·5H₂O"],"4 °C"],FE,VIT]};
+const SOL={"KNO₃":316,"K₂SO₄":111,"KH₂PO₄":222,"NH₄NO₃":1920,"MgSO₄·7H₂O":710,"H₃BO₃":50};
+const FA=()=>+(n($("#sd").value)/(n($("#st").value)||1)).toFixed(3);
+function sbuild(){const box=$("#sg");box.textContent="";G[$("#sm").value].forEach((g,i)=>{const d=document.createElement("div");d.className="card";d.dataset.i=i;
+d.innerHTML=`<h2>${g[0]}</h2><div class="g"><div><label>Concentración (x)</label><input class="gf" type="number" min="1" step="any" value="${FA()}" inputmode="decimal"></div><div><label>Volumen del stock (mL)</label><input class="gv" type="number" min="0" step="any" value="${n($("#sv").value)}" inputmode="decimal"></div></div><div class="tw gt"></div>`;box.appendChild(d)});scalc()}
+function scalc(){const comp=Object.fromEntries(M[$("#sm").value]),Vs=n($("#sv").value)/1000,Vp=n($("#sp").value);
+$$("#sg .card").forEach(d=>{const g=G[$("#sm").value][d.dataset.i],f=n(d.querySelector(".gf").value)||1,Vs=n(d.querySelector(".gv").value)/1000;let small=false,cry=false,h="<table style='margin-top:12px'><tr><th>Componente</th><th>Pesar</th></tr>";
+g[2].forEach(k=>{const mg=comp[k]*f*Vs,sf=SOL[k]&&comp[k]*f/1000>.5*SOL[k];if(mg<10)small=true;if(sf)cry=true;h+=`<tr><td>${k}</td><td>${fm(mg)}${mg<10?" †":""}${sf?" ⚠":""}</td></tr>`});
+h+="</table>";
+h+=`<p style="margin:12px 0 0">Disuelve y completa a <strong>${+(Vs*1000).toFixed(1)} mL</strong>. Toma <strong>${+(1000/f).toFixed(2)} mL</strong> por litro de medio${Vp>0?` (<strong>${+(Vp/f).toFixed(2)} mL</strong> para tus ${+Vp} mL)`:""}.</p>${g[4]?`<p style="margin:6px 0 0">${g[4]}</p>`:""}<p style="margin:6px 0 0;color:var(--mute);font-size:14px">Guarda a ${g[3]}.</p>`;
+if(cry)h+='<div class="note">⚠ A esta concentración alguna sal puede cristalizar, sobre todo en refrigeración. Baja el factor de este grupo o prepárala en un stock aparte.</div>';if(small)h+='<div class="note">† Menos de 10 mg: es difícil pesarlo con precisión. Sube el volumen del stock o prepara primero una dilución intermedia.</div>';
+d.querySelector(".gt").innerHTML=h})}
+$("#sm").addEventListener("change",sbuild);["sv","sp"].forEach(i=>$("#"+i).addEventListener("input",scalc));
+$("#sg").addEventListener("input",scalc);["st","sd"].forEach(i=>$("#"+i).addEventListener("input",()=>{$$(".gf").forEach(x=>x.value=FA());scalc()}));$("#sv").addEventListener("input",()=>{$$(".gv").forEach(x=>x.value=n($("#sv").value));scalc()});sbuild();
+
+// Hormonas
+$("#hk").innerHTML=opts("bap");
+function hcalc(){const o=H[$("#hk").value],mg=n($("#hp").value),v=n($("#hv").value),c=v>0?mg/v:0;
+$("#hout").innerHTML=`<p style="margin:0;color:var(--mute)">Pesa</p><div class="big">${fm(mg)}</div>
+<ol><li>Pesa el regulador en una balanza analítica.</li><li>Disuélvelo en ${o.sol}.</li><li>Completa a ${+v.toFixed(2)} mL con agua destilada, agitando.</li><li>${esc(o.est)}.</li><li>Guarda a ${esc(o.alm)}, en alícuotas y con fecha de preparación.</li></ol>
+<p style="margin:12px 0 0">Para <strong>${+n($("#hm").value)} mg/L</strong> en <strong>${+n($("#hd").value)} mL</strong> de medio, toma <strong>${(()=>{const t=c>0?n($("#hm").value)*n($("#hd").value)/1000/c:0;return t<1?Math.round(t*1000)+" µL":+t.toFixed(3)+" mL"})()}</strong> de este stock.</p>${mg>0&&mg<5?'<div class="note">Menos de 5 mg: es difícil pesarlo con precisión. Pesa más cantidad y aumenta el volumen.</div>':""}<p style="margin:12px 0 0;color:var(--mute);font-size:14px">Peso molecular: ${o.mw} g/mol. Stock de ${+c.toFixed(3)} mg/mL equivale a ${+(c/o.mw*1000).toFixed(2)} mM.</p>`}
+["hk","hp","hv","hm","hd"].forEach(i=>$("#"+i).addEventListener("input",hcalc));hcalc();
+
+// Bitácora
+let log=[];
+try{log=JSON.parse(localStorage.getItem("ctviv_log")||"[]")}catch(e){log=[]}
+function save(){try{localStorage.setItem("ctviv_log",JSON.stringify(log))}catch(e){}}
+$("#bf").value=new Date().toISOString().slice(0,10);
+function render(){const el=$("#bl");el.textContent="";
+if(!log.length){el.innerHTML='<div class="empty">Aún no tienes registros. Guarda el primero arriba.</div>';return}
+log.forEach((r,i)=>{const p=r.n>0?Math.round(r.c/r.n*100):0,d=document.createElement("div");d.className="li";
+d.innerHTML=`<div><strong>${esc(r.e||"Sin nombre")}</strong> <small>${esc(r.f)}</small><br>${esc(r.t)}<br><small>${r.n} explantes, ${r.c} contaminados (${p} %)</small>${r.o?`<br><small>${esc(r.o)}</small>`:""}</div><button class="btn s" type="button">Borrar</button>`;
+d.querySelector("button").onclick=()=>{log.splice(i,1);save();render()};el.appendChild(d)})}
+$("#bs").onclick=()=>{log.unshift({e:$("#be").value.trim(),f:$("#bf").value,t:$("#bt").value.trim(),n:n($("#bn").value),c:n($("#bc").value),o:$("#bo").value.trim()});save();$("#bo").value="";render()};
+render();
+</script></body></html>
